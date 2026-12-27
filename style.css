@@ -1,4 +1,36 @@
 /* =========================================================
+   0. FONT CHỮ NỘI BỘ (CHẠY 100% NGOẠI TUYẾN KHÔNG CẦN MẠNG)
+   ========================================================= */
+@font-face {
+    font-family: "Noto Serif Display";
+    src: url("fonts/NotoSerifDisplay-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lato";
+    src: url("fonts/Lato-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lato";
+    src: url("fonts/Lato-Semibold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lato";
+    src: url("fonts/Lato-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
    1. BIẾN MÀU (NÂU SÁNG MẶC ĐỊNH & NÂU ĐẬM CHẾ ĐỘ TỐI)
    ========================================================= */
 :root {
@@ -38,7 +70,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
     font-size: 16px;
     line-height: 1.65;
     background-color: var(--nen);
@@ -63,7 +95,7 @@ section[id] { scroll-margin-top: 82px; }
    2. NHÓM GỘP CHUNG (FONT, THẺ, FLEXBOX, GRID, NÚT BẤM)
    ========================================================= */
 .logo, .ten-chinh, .tieu-de-muc, .the-du-an h3, .modal-dau h3 {
-    font-family: Cambria, "Times New Roman", serif;
+    font-family: "Noto Serif Display", Cambria, "Times New Roman", serif;
     font-weight: 700;
     color: var(--chu);
 }
@@ -213,7 +245,7 @@ header {
     border-radius: 99px;
     margin-bottom: 14px;
 }
-.ten-chinh { font-size: 42px; line-height: 1.12; margin-bottom: 10px; }
+.ten-chinh { font-size: 44px; line-height: 1.12; letter-spacing: -0.4px; margin-bottom: 10px; }
 .vai-tro { font-size: 18px; font-weight: 600; color: var(--nhan); margin-bottom: 14px; }
 .mo-ta-hero { font-size: 15px; margin-bottom: 22px; max-width: 560px; }
 
@@ -359,7 +391,7 @@ header {
     justify-content: space-between;
     gap: 20px;
 }
-.cot-thong-tin-lh h3 { font-family: Cambria, "Times New Roman", serif; font-size: 24px; margin-bottom: 8px; }
+.cot-thong-tin-lh h3 { font-family: "Noto Serif Display", Cambria, "Times New Roman", serif; font-size: 24px; margin-bottom: 8px; }
 .cot-thong-tin-lh p { font-size: 14px; color: var(--chu-panel-phu); }
 .muc-lh { margin-top: 14px; }
 .muc-lh span {
@@ -444,7 +476,7 @@ footer {
         order: 0;
         gap: 20px;
     }
-    .ten-chinh { font-size: 52px; }
+    .ten-chinh { font-size: 54px; }
     .tieu-de-muc { font-size: 34px; }
     .luoi-hero { grid-template-columns: 0.78fr 1.22fr; gap: 48px; }
     .dai-thong-tin, .luoi-3-cot { grid-template-columns: repeat(3, 1fr); }
