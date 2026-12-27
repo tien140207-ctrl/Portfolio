@@ -4,17 +4,17 @@ const DU_LIEU_DU_AN = {
         nguon: "Đồ án cuối kỳ Học phần Thiết kế Web — Hoàn thiện 100%.",
         baiToan: "Xây dựng trang web hồ sơ cá nhân chuẩn HTML5 ngữ nghĩa, hiển thị mượt mà trên điện thoại, tablet và máy tính mà không dùng thư viện ngoài.",
         chucNang: "Chuyển giao diện Nâu sáng / Nâu đậm lưu localStorage, menu mobile thu gọn, lọc dự án theo nhóm, hộp thoại chi tiết (đóng bằng nút và phím Escape), kiểm tra biểu mẫu 4 điều kiện và cuộn về đầu trang.",
-        dongGop: "Tự tổ chức cấu trúc mã nguồn, gộp nhóm CSS theo biến màu, viết toàn bộ 6 hàm JavaScript thuần và triển khai lên GitHub Pages.",
-        khoKhan: "Xử lý bố cục dự án nổi bật toàn hàng khi xem Tất cả nhưng vẫn cân đối khi bấm lọc; đã khắc phục bằng class trạng thái dang-loc kết hợp CSS Grid.",
-        ketQua: "Hoàn thành đầy đủ 100% tiêu chí đề tài và làm chủ quy trình xây dựng web thuần từ đầu đến cuối."
+        dongGop: "Tự tổ chức cấu trúc 3 file riêng (HTML, CSS, JS), viết toàn bộ 6 hàm JavaScript thuần và triển khai lên GitHub Pages.",
+        khoKhan: "Cân chỉnh bố cục 3 mốc màn hình (390px, 768px, 1280px) không bị tràn ngang; đã xử lý bằng Flexbox, CSS Grid và @media.",
+        ketQua: "Hoàn thành đầy đủ 100% tiêu chí đề tài và nắm vững quy trình xây dựng web thuần ngoại tuyến."
     },
     "du-an-2": {
         tieuDe: "Web Giáng Sinh 3D Tương Tác Cử Chỉ Tay",
         nguon: "Dự án thực hành Web sáng tạo cá nhân — Hoàn thiện 100%.",
         baiToan: "Tạo một trang web thiệp Giáng Sinh 3D sinh động, cho phép người xem tương tác trực tiếp bằng cử chỉ bàn tay qua webcam kết hợp âm nhạc.",
         chucNang: "Cây thông Noel 3D tạo từ hơn 2.400 hạt ánh sáng, xoay vòng 5 ảnh Giáng Sinh, nhận diện cử chỉ Xòe tay / Chụm ngón / Nắm tay bằng MediaPipe Hands và có bộ nút bấm dự phòng khi không có camera.",
-        dongGop: "Dọn dẹp cấu trúc mã nguồn, thiết kế bộ 5 hình ảnh Giáng Sinh đồng bộ, tích hợp nhạc nền Snowman.mp3, sửa tỷ lệ khung preview camera và bổ sung cơ chế điều khiển dự phòng.",
-        khoKhan: "Trình duyệt chặn tự phát âm thanh và dễ lỗi khi máy không có webcam; đã xử lý bằng nút Bắt đầu kích hoạt audio và khối catch chuyển mượt sang điều khiển bằng chuột/nút.",
+        dongGop: "Dọn dẹp cấu trúc mã nguồn, thiết kế bộ 5 hình ảnh Giáng Sinh đồng bộ, tích hợp nhạc nền Snowman.mp3 và bổ sung chế độ điều khiển dự phòng.",
+        khoKhan: "Trình duyệt chặn tự phát âm thanh và dễ lỗi khi máy không có webcam; đã xử lý bằng nút Bắt đầu kích hoạt audio và khối catch chuyển sang điều khiển bằng chuột/nút.",
         ketQua: "Triển khai chạy ổn định trên GitHub Pages, nâng cao kỹ năng kết hợp Canvas, WebGL và xử lý sự kiện JavaScript."
     },
     "du-an-3": {
@@ -31,21 +31,19 @@ const DU_LIEU_DU_AN = {
 // 1. Chuyển giao diện Nâu sáng (mặc định) / Nâu đậm & lưu localStorage
 function xuLySangToi() {
     const nut = document.getElementById("nut-giao-dien");
-    const html = document.documentElement;
 
     if (localStorage.getItem("theme") === "dark") {
-        html.setAttribute("data-theme", "dark");
+        document.body.classList.add("che-do-toi");
         nut.textContent = "☀ Nâu sáng";
     }
 
     nut.addEventListener("click", function () {
-        const dangToi = html.getAttribute("data-theme") === "dark";
-        if (dangToi) {
-            html.removeAttribute("data-theme");
+        if (document.body.classList.contains("che-do-toi")) {
+            document.body.classList.remove("che-do-toi");
             localStorage.setItem("theme", "light");
             nut.textContent = "☾ Nâu đậm";
         } else {
-            html.setAttribute("data-theme", "dark");
+            document.body.classList.add("che-do-toi");
             localStorage.setItem("theme", "dark");
             nut.textContent = "☀ Nâu sáng";
         }
@@ -58,47 +56,53 @@ function xuLyMenuMobile() {
     const menu = document.getElementById("menu-chinh");
 
     nut.addEventListener("click", function () {
-        const dangMo = menu.classList.toggle("dang-mo");
-        nut.textContent = dangMo ? "✕" : "☰";
-    });
-
-    menu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
+        if (menu.classList.contains("dang-mo")) {
             menu.classList.remove("dang-mo");
             nut.textContent = "☰";
-        });
+        } else {
+            menu.classList.add("dang-mo");
+            nut.textContent = "✕";
+        }
     });
 }
 
-// 3. Lọc dự án theo nhóm
+// 3. Lọc dự án theo nhóm (vòng for + if/else cơ bản)
 function xuLyLocDuAn() {
     const cacNut = document.querySelectorAll(".nut-loc");
     const cacThe = document.querySelectorAll(".the-du-an");
-    const luoi = document.getElementById("luoi-du-an");
 
-    cacNut.forEach(function (nut) {
-        nut.addEventListener("click", function () {
-            const nhomChon = nut.getAttribute("data-loc");
-            cacNut.forEach(function (n) { n.classList.remove("dang-chon"); });
-            nut.classList.add("dang-chon");
-            luoi.classList.toggle("dang-loc", nhomChon !== "tat-ca");
+    for (let i = 0; i < cacNut.length; i++) {
+        cacNut[i].addEventListener("click", function () {
+            const nhomChon = cacNut[i].getAttribute("data-loc");
 
-            cacThe.forEach(function (the) {
-                const khop = nhomChon === "tat-ca" || the.getAttribute("data-nhom") === nhomChon;
-                the.classList.toggle("an", !khop);
-            });
+            for (let j = 0; j < cacNut.length; j++) {
+                cacNut[j].classList.remove("dang-chon");
+            }
+            cacNut[i].classList.add("dang-chon");
+
+            for (let k = 0; k < cacThe.length; k++) {
+                const nhomThe = cacThe[k].getAttribute("data-nhom");
+                if (nhomChon === "tat-ca" || nhomThe === nhomChon) {
+                    cacThe[k].classList.remove("an");
+                } else {
+                    cacThe[k].classList.add("an");
+                }
+            }
         });
-    });
+    }
 }
 
-// 4. Mở & đóng chi tiết dự án (nút đóng, phím Escape và bấm ra ngoài)
+// 4. Mở & đóng hộp thoại chi tiết dự án (bằng nút ✕ và phím Escape)
 function xuLyHopThoai() {
     const modal = document.getElementById("hop-thoai");
     const nutDong = document.getElementById("nut-dong");
+    const cacNutXem = document.querySelectorAll(".nut-chi-tiet");
 
-    document.querySelectorAll(".nut-chi-tiet").forEach(function (nut) {
-        nut.addEventListener("click", function () {
-            const d = DU_LIEU_DU_AN[nut.getAttribute("data-id")];
+    for (let i = 0; i < cacNutXem.length; i++) {
+        cacNutXem[i].addEventListener("click", function () {
+            const idDuAn = cacNutXem[i].getAttribute("data-id");
+            const d = DU_LIEU_DU_AN[idDuAn];
+
             document.getElementById("modal-tieu-de").textContent = d.tieuDe;
             document.getElementById("m-nguon").textContent = d.nguon;
             document.getElementById("m-bai-toan").textContent = d.baiToan;
@@ -106,20 +110,22 @@ function xuLyHopThoai() {
             document.getElementById("m-dong-gop").textContent = d.dongGop;
             document.getElementById("m-kho-khan").textContent = d.khoKhan;
             document.getElementById("m-ket-qua").textContent = d.ketQua;
-            modal.hidden = false;
+            modal.classList.add("hien");
         });
+    }
+
+    nutDong.addEventListener("click", function () {
+        modal.classList.remove("hien");
     });
 
-    nutDong.addEventListener("click", function () { modal.hidden = true; });
-    modal.addEventListener("click", function (e) {
-        if (e.target === modal) modal.hidden = true;
-    });
     document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") modal.hidden = true;
+        if (e.key === "Escape") {
+            modal.classList.remove("hien");
+        }
     });
 }
 
-// 5. Kiểm tra biểu mẫu liên hệ
+// 5. Kiểm tra biểu mẫu liên hệ (4 điều kiện, không dùng Regex phức tạp)
 function xuLyBieuMau() {
     const form = document.getElementById("form-lien-he");
     const oTen = document.getElementById("ho-ten");
@@ -127,11 +133,14 @@ function xuLyBieuMau() {
     const oChuDe = document.getElementById("chu-de");
     const oNoiDung = document.getElementById("noi-dung");
     const thongBao = document.getElementById("thong-bao-form");
-    const mauEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function baoLoi(o, idLoi, chuoi) {
         document.getElementById(idLoi).textContent = chuoi;
-        o.classList.toggle("co-loi", chuoi !== "");
+        if (chuoi !== "") {
+            o.classList.add("co-loi");
+        } else {
+            o.classList.remove("co-loi");
+        }
     }
 
     form.addEventListener("submit", function (e) {
@@ -145,7 +154,10 @@ function xuLyBieuMau() {
             baoLoi(oTen, "loi-ho-ten", "");
         }
 
-        if (!mauEmail.test(oEmail.value.trim())) {
+        const email = oEmail.value.trim();
+        const viTriA = email.indexOf("@");
+        const viTriCham = email.lastIndexOf(".");
+        if (viTriA < 1 || viTriCham < viTriA + 2 || viTriCham === email.length - 1 || email.includes(" ")) {
             baoLoi(oEmail, "loi-email", "Email chưa đúng định dạng cơ bản.");
             hopLe = false;
         } else {
