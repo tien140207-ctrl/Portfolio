@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website Portfolio cá nhân của Nguyễn Văn Tiến — Sinh viên Công nghệ thông tin tại Đà Nẵng, định hướng Frontend Developer.">
+    <title>Nguyễn Văn Tiến — Portfolio</title>
+    <!-- Google Fonts (tự động dùng font hệ thống dự phòng khi mở offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. BIẾN MÀU (MẶC ĐỊNH TỐI & CHẾ ĐỘ SÁNG) + RESET
+           ========================================================= */
+        :root {
+            --nen: #141714;
+            --nen-the: #1b1f1b;
+            --nen-phu: #222722;
+            --chu: #eef0ec;
+            --chu-phu: #9ca39a;
+            --vien: #2d332d;
+            --nhan: #a3b19b;
+            --chu-nut: #141714;
+        }
+
+        [data-theme="light"] {
+            --nen: #f7f5f0;
+            --nen-the: #ffffff;
+            --nen-phu: #efece4;
+            --chu: #1a1c19;
+            --chu-phu: #575c55;
+            --vien: #d8d5cc;
+            --nhan: #2d4a3e;
+            --chu-nut: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            background-color: var(--nen);
+            color: var(--chu);
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--nhan); text-decoration: none; }
+
+        /* Yêu cầu đề bài: trạng thái focus-visible cho thành phần tương tác */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--nhan);
+            outline-offset: 2px;
+        }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        /* Yêu cầu đề bài: header bám trên đầu không che tiêu đề khi bấm menu */
+        section[id] { scroll-margin-top: 76px; }
+
+        /* =========================================================
+           2. NHÓM GỘP CHUNG (CHỮ, THẺ, FLEXBOX, GRID, NÚT BẤM)
+           ========================================================= */
+        .logo, .ten-chinh, .tieu-de-muc {
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 700;
+            color: var(--chu);
+        }
+        .tieu-de-muc em { font-style: italic; font-weight: 600; color: var(--nhan); }
+
+        .nhan-muc, .chu-thich-anh, .thoi-gian, .nhan-nhom {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--nhan);
+        }
+        .chu-thich-anh { color: var(--chu-phu); font-weight: 500; }
+
+        .the, .the-du-an, .modal-hop {
+            background-color: var(--nen-the);
+            border: 1px solid var(--vien);
+            border-radius: 10px;
+        }
+        .the, .modal-hop { padding: 24px; }
+
+        .chu-phu, .danh-sach, .noi-dung-du-an, .modal-than, footer { color: var(--chu-phu); }
+        .danh-sach strong, .noi-dung-du-an h3, .noi-dung-du-an strong, .modal-than strong { color: var(--chu); }
+
+        .dau-trang, .modal-dau, .chu-thich-anh, .dau-muc-du-an, .dong-ky-nang {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nhom-nut-header, .nhom-nut, .bo-loc, .chan-the, .lien-ket-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .danh-sach, .noi-dung-du-an, .nhom-nhap, .chan-trang, .modal-than, .danh-sach-du-an {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* CSS Grid (Mobile-first: mặc định 1 cột trên 390px) */
+        .luoi-hero, .luoi-2-cot, .luoi-chia-muc, .luoi-thong-so {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        /* Kiểu dáng & hover dùng chung cho nút */
+        .nut-nho, .nut, .nut-loc {
+            display: inline-block;
+            background: transparent;
+            color: var(--chu);
+            border: 1px solid var(--vien);
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 200ms ease;
+        }
+        .nut-nho { padding: 7px 14px; }
+        .nut-nho:hover, .nut-phu:hover, .nut-loc:hover {
+            border-color: var(--nhan);
+            color: var(--nhan);
+        }
+        .nut-chinh, .nut-loc.dang-chon {
+            background-color: var(--nhan);
+            color: var(--chu-nut);
+            border-color: var(--nhan);
+        }
+        .nut:hover, .nut-chinh:hover { transform: translateY(-2px); opacity: 0.92; }
+
+        .the-du-an.an, .modal-nen[hidden] { display: none; }
+
+        /* =========================================================
+           3. HEADER, HERO & CÁC KHU VỰC BIÊN TẬP
+           ========================================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--nen);
+            border-bottom: 1px solid var(--vien);
+        }
+        .dau-trang { flex-wrap: wrap; padding: 15px 0; }
+        .logo { font-size: 20px; letter-spacing: 0.6px; }
+        .cham { color: var(--nhan); }
+
+        .menu {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--vien);
+            order: 3;
+        }
+        .menu.dang-mo { display: flex; }
+        .menu a { color: var(--chu-phu); font-size: 14px; font-weight: 500; transition: 180ms ease; }
+        .menu a:hover { color: var(--chu); }
+
+        /* Khu vực chung */
+        .khu-vuc { padding: 64px 0; border-top: 1px solid var(--vien); }
+        #trang-chu { border-top: none; padding-top: 52px; }
+        .tieu-de-muc { font-size: 32px; line-height: 1.2; margin: 8px 0 14px; }
+        .mo-ta-muc { font-size: 15px; color: var(--chu-phu); max-width: 520px; }
+        .mo-ta-ky-nang { margin-bottom: 32px; }
+        .tieu-de-form { font-size: 18px; margin-bottom: 14px; }
+
+        /* Hero 2 cột */
+        .luoi-hero { align-items: center; gap: 40px; }
+        .ten-chinh { font-size: 46px; line-height: 1.06; margin: 14px 0 18px; }
+        .vai-tro { font-size: 17px; font-weight: 600; color: var(--chu); margin-bottom: 14px; }
+        .mo-ta-hero { max-width: 480px; font-size: 15px; }
+        .nhom-nut { margin-top: 26px; gap: 20px; }
+
+        .nut-gach-chan {
+            color: var(--chu);
+            font-size: 14px;
+            font-weight: 500;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--vien);
+            transition: 200ms ease;
+        }
+        .nut-gach-chan:hover { color: var(--nhan); border-color: var(--nhan); }
+
+        .khung-anh { max-width: 370px; width: 100%; margin: 0 auto; }
+        .anh-dai-dien {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 12px;
+            border: 1px solid var(--vien);
+        }
+        .chu-thich-anh { margin-top: 12px; }
+
+        /* Giới thiệu: đoạn văn + 3 ô thông tin nổi bật */
+        .doan-gioi-thieu { display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+        .luoi-thong-so {
+            gap: 16px;
+            margin: 24px 0 26px;
+            padding-top: 20px;
+            border-top: 1px solid var(--vien);
+        }
+        .o-thong-so span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--chu-phu); margin-bottom: 4px; }
+        .o-thong-so strong { font-size: 14px; color: var(--chu); }
+
+        /* Kỹ năng dạng danh sách tối giản có nhãn % tự đánh giá */
+        .nhom-ky-nang h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--chu);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--vien);
+        }
+        .muc-ky-nang {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--vien);
+        }
+        .muc-ky-nang:last-child { border-bottom: none; }
+        .muc-ky-nang p { font-size: 14px; color: var(--chu-phu); margin-top: 4px; }
+        .the-phan-tram {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--nhan);
+            background-color: var(--nen-phu);
+            border: 1px solid var(--vien);
+            border-radius: 99px;
+            padding: 2px 10px;
+            white-space: nowrap;
+        }
+
+        /* Dự án: 3 thẻ trưng bày ngang (ảnh trái – chữ phải trên máy tính) */
+        .dau-muc-du-an { flex-wrap: wrap; align-items: flex-end; margin-bottom: 26px; }
+        .danh-sach-du-an { gap: 22px; }
+        .the-du-an {
+            display: grid;
+            grid-template-columns: 1fr;
+            overflow: hidden;
+            transition: 220ms ease;
+        }
+        .the-du-an:hover { transform: translateY(-4px); border-color: var(--nhan); }
+        .khung-anh-du-an { overflow: hidden; border-bottom: 1px solid var(--vien); background-color: var(--nen-phu); }
+        .anh-du-an { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: 300ms ease; }
+        .the-du-an:hover .anh-du-an { transform: scale(1.03); }
+
+        .noi-dung-du-an { padding: 22px; font-size: 14px; justify-content: center; }
+        .noi-dung-du-an h3 { font-family: "Playfair Display", Georgia, serif; font-size: 22px; line-height: 1.25; }
+        .chan-the { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--vien); }
+
+        /* Hành trình dạng trục thời gian dọc */
+        .truc-thoi-gian {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            border-left: 1px solid var(--vien);
+            padding-left: 24px;
+        }
+        .moc-hanh-trinh { position: relative; }
+        .moc-hanh-trinh::before {
+            content: "";
+            position: absolute;
+            left: -29px;
+            top: 6px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: var(--nhan);
+        }
+        .moc-hanh-trinh h3 { font-size: 17px; color: var(--chu); margin: 4px 0 6px; }
+        .moc-hanh-trinh p { font-size: 14px; color: var(--chu-phu); }
+
+        /* Biểu mẫu liên hệ & thông báo lỗi */
+        .thong-tin-lien-he { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+        .dong-lien-he span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--chu-phu); }
+        .dong-lien-he a, .dong-lien-he strong { font-size: 15px; color: var(--chu); }
+        .dong-lien-he a:hover { color: var(--nhan); text-decoration: underline; }
+
+        .nhom-nhap { margin-bottom: 12px; gap: 6px; }
+        .nhom-nhap label { font-size: 13px; font-weight: 600; color: var(--chu); }
+        .nhom-nhap input, .nhom-nhap textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--vien);
+            border-radius: 8px;
+            background-color: var(--nen);
+            color: var(--chu);
+            font: inherit;
+            font-size: 14px;
+        }
+        .nhom-nhap .co-loi { border-color: #ef4444; }
+        .loi-nhap { font-size: 13px; color: #f87171; min-height: 18px; }
+        [data-theme="light"] .loi-nhap { color: #dc2626; }
+
+        .thong-bao-ok {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background-color: #14532d;
+            color: #dcfce7;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+        .thong-bao-ok.hien { display: block; }
+
+        /* Footer & Hộp thoại Modal */
+        footer { border-top: 1px solid var(--vien); padding: 28px 0; font-size: 14px; }
+        .modal-nen {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 200;
+        }
+        .modal-hop { width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto; }
+        .modal-dau { border-bottom: 1px solid var(--vien); padding-bottom: 12px; margin-bottom: 14px; }
+        .modal-dau h3 { font-family: "Playfair Display", Georgia, serif; font-size: 22px; color: var(--chu); }
+
+        /* =========================================================
+           4. RESPONSIVE (ĐỀ YÊU CẦU: 390px -> 768px -> 1280px)
+           ========================================================= */
+        @media (min-width: 768px) {
+            #nut-menu { display: none; }
+            .menu {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                width: auto;
+                padding-top: 0;
+                border-top: none;
+                order: 0;
+                gap: 26px;
+            }
+            .ten-chinh { font-size: 64px; }
+            .tieu-de-muc { font-size: 36px; }
+            .luoi-hero { grid-template-columns: 1.15fr 0.85fr; }
+            .luoi-2-cot { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+            .luoi-chia-muc { grid-template-columns: 0.9fr 1.5fr; gap: 48px; align-items: start; }
+            .luoi-thong-so { grid-template-columns: repeat(3, 1fr); }
+            .the-du-an { grid-template-columns: 0.95fr 1.25fr; }
+            .khung-anh-du-an { border-bottom: none; border-right: 1px solid var(--vien); }
+            .chan-trang { flex-direction: row; justify-content: space-between; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 2.1. HEADER & ĐIỀU HƯỚNG -->
+    <header>
+        <div class="container dau-trang">
+            <a href="#trang-chu" class="logo">VĂN TIẾN<span class="cham">.</span></a>
+
+            <nav id="menu-chinh" class="menu">
+                <a href="#trang-chu">Trang chủ</a>
+                <a href="#gioi-thieu">Giới thiệu</a>
+                <a href="#ky-nang">Kỹ năng</a>
+                <a href="#du-an">Dự án</a>
+                <a href="#hanh-trinh">Hành trình</a>
+                <a href="#lien-he">Liên hệ</a>
+            </nav>
+
+            <div class="nhom-nut-header">
+                <button type="button" id="nut-giao-dien" class="nut-nho">☀ Sáng</button>
+                <a href="CV_NguyenVanTien.pdf" download class="nut-nho nut-chinh">Tải CV ↗</a>
+                <button type="button" id="nut-menu" class="nut-nho">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2.2. GIỚI THIỆU ĐẦU TRANG (HERO) -->
+        <section id="trang-chu" class="khu-vuc">
+            <div class="container luoi-hero">
+                <div>
+                    <p class="nhan-muc">XIN CHÀO, TÔI LÀ</p>
+                    <h1 class="ten-chinh">Nguyễn Văn<br>Tiến<span class="cham">.</span></h1>
+                    <p class="vai-tro">Sinh viên Công nghệ thông tin — Định hướng Frontend Developer</p>
+                    <p class="chu-phu mo-ta-hero">
+                        Tôi đang theo học ngành Công nghệ thông tin tại Đà Nẵng và yêu thích xây dựng những trang web
+                        gọn gàng, chuẩn ngữ nghĩa và mượt mà trên mọi màn hình. Hiện tôi tập trung hoàn thiện HTML5,
+                        CSS3, JavaScript thuần cùng nền tảng Java OOP và cơ sở dữ liệu SQL Server.
+                    </p>
+                    <div class="nhom-nut">
+                        <a href="#du-an" class="nut nut-chinh">Xem dự án tiêu biểu ↗</a>
+                        <a href="#lien-he" class="nut-gach-chan">Liên hệ trao đổi</a>
+                    </div>
+                </div>
+
+                <div class="khung-anh">
+                    <img src="images/avatar.jpg" alt="Ảnh chân dung Nguyễn Văn Tiến" class="anh-dai-dien">
+                    <div class="chu-thich-anh">
+                        <span>ĐÀ NẴNG, VIỆT NAM</span>
+                        <span>ẤN BẢN 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.3. GIỚI THIỆU BẢN THÂN -->
+        <section id="gioi-thieu" class="khu-vuc">
+            <div class="container luoi-chia-muc">
+                <div>
+                    <p class="nhan-muc">01 — VỀ BẢN THÂN</p>
+                    <h2 class="tieu-de-muc">Một chút <em>về bản thân</em></h2>
+                    <p class="mo-ta-muc">Nền tảng học tập, điểm mạnh cá nhân và định hướng nghề nghiệp trong ngành Công nghệ thông tin.</p>
+                </div>
+
+                <div>
+                    <div class="doan-gioi-thieu chu-phu">
+                        <p>
+                            Tôi hiện là sinh viên học kỳ 3, Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng.
+                            Trong quá trình học tập, tôi đã xây dựng nền tảng từ lập trình C/C++, Cấu trúc dữ liệu &amp; Giải thuật,
+                            Lập trình hướng đối tượng Java, Hệ quản trị cơ sở dữ liệu SQL Server và đặc biệt dành nhiều sự quan tâm
+                            cho lĩnh vực Thiết kế Web.
+                        </p>
+                        <p>
+                            Tôi thích cách HTML5 tạo nên cấu trúc ngữ nghĩa rõ ràng, CSS3 tổ chức bố cục linh hoạt bằng Flexbox và Grid,
+                            còn JavaScript thuần giúp giao diện phản hồi trực tiếp với người dùng mà không phụ thuộc thư viện ngoài.
+                            Song song với việc học, công việc bán thời gian tại cửa hàng gốm sứ giúp tôi rèn luyện tính cẩn thận,
+                            quản lý thời gian và kỹ năng giao tiếp bằng tiếng Anh cơ bản.
+                        </p>
+                    </div>
+
+                    <div class="luoi-thong-so">
+                        <div class="o-thong-so">
+                            <span>Học vấn</span>
+                            <strong>ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng (2025 – 2029)</strong>
+                        </div>
+                        <div class="o-thong-so">
+                            <span>Điểm mạnh</span>
+                            <strong>Tư duy logic, viết mã gọn gàng &amp; chủ động tự học</strong>
+                        </div>
+                        <div class="o-thong-so">
+                            <span>Mục tiêu ngắn hạn</span>
+                            <strong>Sẵn sàng cho kỳ thực tập Frontend Developer</strong>
+                        </div>
+                    </div>
+
+                    <a href="CV_NguyenVanTien.pdf" target="_blank" class="nut nut-chinh">Xem / Tải CV (PDF) ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.4. KỸ NĂNG -->
+        <section id="ky-nang" class="khu-vuc">
+            <div class="container">
+                <p class="nhan-muc">02 — NĂNG LỰC</p>
+                <h2 class="tieu-de-muc">Kỹ năng &amp; <em>Thực hành</em></h2>
+                <p class="mo-ta-muc mo-ta-ky-nang">Mức phần trăm bên dưới là <strong>mức tự đánh giá</strong> dựa trên các học phần và bài tập thực hành đã hoàn thành.</p>
+
+                <div class="luoi-2-cot">
+                    <article class="nhom-ky-nang">
+                        <h3>Kỹ năng chuyên môn</h3>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>HTML5 &amp; CSS3</strong>
+                                <span class="the-phan-tram">85% · Tự đánh giá</span>
+                            </div>
+                            <p>Cấu trúc ngữ nghĩa chuẩn SEO, Flexbox, CSS Grid và Responsive đa thiết bị.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>JavaScript thuần</strong>
+                                <span class="the-phan-tram">70% · Tự đánh giá</span>
+                            </div>
+                            <p>Xử lý DOM, addEventListener, lọc dữ liệu, kiểm tra biểu mẫu và localStorage.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>C/C++ &amp; Cấu trúc dữ liệu – Giải thuật</strong>
+                                <span class="the-phan-tram">75% · Tự đánh giá</span>
+                            </div>
+                            <p>Cài đặt danh sách liên kết đơn, danh sách liên kết vòng và các thuật toán cơ bản.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Java OOP &amp; Mô hình hóa UML</strong>
+                                <span class="the-phan-tram">75% · Tự đánh giá</span>
+                            </div>
+                            <p>Thiết kế sơ đồ lớp, áp dụng kế thừa, đa hình, lớp trừu tượng và Interface.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Cơ sở dữ liệu SQL Server</strong>
+                                <span class="the-phan-tram">75% · Tự đánh giá</span>
+                            </div>
+                            <p>Thiết kế ERD, tạo ràng buộc, truy vấn JOIN, GROUP BY, Function, Procedure và Trigger.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Git &amp; GitHub</strong>
+                                <span class="the-phan-tram">75% · Tự đánh giá</span>
+                            </div>
+                            <p>Quản lý phiên bản mã nguồn, đẩy/kéo bài tập bằng dòng lệnh và triển khai GitHub Pages.</p>
+                        </div>
+                    </article>
+
+                    <article class="nhom-ky-nang">
+                        <h3>Kỹ năng bổ trợ</h3>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Làm việc nhóm</strong>
+                                <span class="the-phan-tram">80% · Tự đánh giá</span>
+                            </div>
+                            <p>Phân chia nhiệm vụ, thảo luận đồ án môn học và hỗ trợ gỡ lỗi cùng bạn học.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Quản lý thời gian</strong>
+                                <span class="the-phan-tram">80% · Tự đánh giá</span>
+                            </div>
+                            <p>Cân bằng tốt giữa lịch học đại học, tự ôn luyện và công việc bán thời gian.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Giao tiếp &amp; Tiếng Anh A2</strong>
+                                <span class="the-phan-tram">75% · Tự đánh giá</span>
+                            </div>
+                            <p>Trình bày ý tưởng rõ ràng, giao tiếp cơ bản với khách hàng quốc tế tại nơi làm thêm.</p>
+                        </div>
+                        <div class="muc-ky-nang">
+                            <div class="dong-ky-nang">
+                                <strong>Tự học &amp; Giải quyết vấn đề</strong>
+                                <span class="the-phan-tram">80% · Tự đánh giá</span>
+                            </div>
+                            <p>Chủ động đọc tài liệu, gỡ lỗi bằng DevTools và luyện đề thực hành thường xuyên.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.5. DỰ ÁN CÁ NHÂN -->
+        <section id="du-an" class="khu-vuc">
+            <div class="container">
+                <div class="dau-muc-du-an">
+                    <div>
+                        <p class="nhan-muc">03 — SẢN PHẨM</p>
+                        <h2 class="tieu-de-muc">Dự án <em>tiêu biểu</em></h2>
+                        <p class="mo-ta-muc">Các bài tập học phần và dự án thực hành (ghi rõ nguồn gốc và mức độ hoàn thiện).</p>
+                    </div>
+
+                    <div class="bo-loc">
+                        <button type="button" class="nut-loc dang-chon" data-loc="tat-ca">Tất cả</button>
+                        <button type="button" class="nut-loc" data-loc="website">Website</button>
+                        <button type="button" class="nut-loc" data-loc="ung-dung">Ứng dụng</button>
+                    </div>
+                </div>
+
+                <div class="danh-sach-du-an">
+                    <!-- Dự án 1 -->
+                    <article class="the-du-an" data-nhom="website">
+                        <div class="khung-anh-du-an">
+                            <img src="images/du-an-portfolio.jpg" alt="Ảnh minh họa Website Portfolio cá nhân Nguyễn Văn Tiến" class="anh-du-an">
+                        </div>
+                        <div class="noi-dung-du-an">
+                            <span class="nhan-nhom">01 · Website</span>
+                            <h3>Website Portfolio Cá Nhân</h3>
+                            <p>Website giới thiệu hồ sơ học tập, kỹ năng chuyên ngành và các dự án nổi bật, viết hoàn toàn bằng HTML5, CSS3 và JavaScript thuần không dùng thư viện.</p>
+                            <p><strong>Công nghệ:</strong> HTML5 ngữ nghĩa, CSS3 (Flexbox, Grid, Biến màu, Responsive 3 mốc), JavaScript thuần</p>
+                            <p><strong>Vai trò:</strong> Thực hiện cá nhân 100% (Đồ án cuối kỳ Thiết kế Web — Hoàn thiện 100%)</p>
+                            <div class="chan-the">
+                                <button type="button" class="nut nut-chinh nut-chi-tiet" data-id="du-an-1">Xem chi tiết</button>
+                                <a href="https://tien140207-ctrl.github.io/Portfolio/" target="_blank" class="nut nut-phu">Demo ↗</a>
+                                <a href="https://github.com/tien140207-ctrl/Portfolio" target="_blank" class="nut nut-phu">Mã nguồn</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Dự án 2 -->
+                    <article class="the-du-an" data-nhom="website">
+                        <div class="khung-anh-du-an">
+                            <img src="images/du-an-giangsinh.jpg" alt="Ảnh minh họa Web Giáng Sinh 3D tương tác cử chỉ tay" class="anh-du-an">
+                        </div>
+                        <div class="noi-dung-du-an">
+                            <span class="nhan-nhom">02 · Website</span>
+                            <h3>Web Giáng Sinh 3D Tương Tác Cử Chỉ Tay</h3>
+                            <p>Trang web trình diễn cây thông Noel 3D từ hệ thống hạt ánh sáng kết hợp nhạc nền và bộ 5 ảnh mùa lễ hội, hỗ trợ điều khiển qua cử chỉ bàn tay bằng webcam hoặc nút bấm.</p>
+                            <p><strong>Công nghệ:</strong> HTML5, CSS3, JavaScript, Three.js (WebGL), MediaPipe Hands</p>
+                            <p><strong>Vai trò:</strong> Tùy biến giao diện, tích hợp bộ ảnh, nhạc nền &amp; chế độ điều khiển dự phòng (Dự án cá nhân — Hoàn thiện 100%)</p>
+                            <div class="chan-the">
+                                <button type="button" class="nut nut-chinh nut-chi-tiet" data-id="du-an-2">Xem chi tiết</button>
+                                <a href="https://tien140207-ctrl.github.io/Giang-Sinh-3D/" target="_blank" class="nut nut-phu">Demo ↗</a>
+                                <a href="https://github.com/tien140207-ctrl/Giang-Sinh-3D" target="_blank" class="nut nut-phu">Mã nguồn</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Dự án 3 -->
+                    <article class="the-du-an" data-nhom="ung-dung">
+                        <div class="khung-anh-du-an">
+                            <img src="images/du-an-oop.jpg" alt="Ảnh minh họa Ứng dụng Quản lý Sách Thư viện Java OOP" class="anh-du-an">
+                        </div>
+                        <div class="noi-dung-du-an">
+                            <span class="nhan-nhom">03 · Ứng dụng</span>
+                            <h3>Quản Lý Sách Thư Viện (Java OOP)</h3>
+                            <p>Ứng dụng quản lý danh mục sách giáo khoa và sách tham khảo áp dụng đầy đủ tính đóng gói, kế thừa, đa hình, lớp trừu tượng và giao diện Interface trong Java.</p>
+                            <p><strong>Công nghệ:</strong> Java Core, OOP, ArrayList, Mô hình hóa UML</p>
+                            <p><strong>Vai trò:</strong> Lập trình toàn bộ các lớp nghiệp vụ (Bài tập học phần tuần 9 — Hoàn thiện 100%)</p>
+                            <div class="chan-the">
+                                <button type="button" class="nut nut-chinh nut-chi-tiet" data-id="du-an-3">Xem chi tiết</button>
+                                <a href="https://github.com/tien140207-ctrl/QuanLySachThuVien" target="_blank" class="nut nut-phu">Mã nguồn ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.6. HỌC VẤN, KINH NGHIỆM & HOẠT ĐỘNG -->
+        <section id="hanh-trinh" class="khu-vuc">
+            <div class="container luoi-chia-muc">
+                <div>
+                    <p class="nhan-muc">04 — QUÁ TRÌNH</p>
+                    <h2 class="tieu-de-muc">Học vấn &amp; <em>Hành trình</em></h2>
+                    <p class="mo-ta-muc">Các cột mốc học tập chuyên ngành, hoạt động sinh viên và trải nghiệm làm việc thực tế tại Đà Nẵng.</p>
+                </div>
+
+                <div class="truc-thoi-gian">
+                    <article class="moc-hanh-trinh">
+                        <span class="thoi-gian">10/2026 – Hiện tại</span>
+                        <h3>Học kỳ 3 — Ngành Công nghệ thông tin (Khoa Công nghệ số)</h3>
+                        <p>Hoàn thành các học phần cốt lõi: Thiết kế Web (HTML5/CSS3/JS thuần), Lập trình hướng đối tượng Java (UML, Interface, xử lý file), Hệ quản trị CSDL SQL Server (ERD, Trigger, Stored Procedure) và Toán rời rạc.</p>
+                    </article>
+                    <article class="moc-hanh-trinh">
+                        <span class="thoi-gian">10/2026</span>
+                        <h3>Ngày hội Tân sinh viên 2026 — ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng</h3>
+                        <p>Tham gia hoạt động kết nối sinh viên Khoa Công nghệ số, giao lưu học thuật và tìm hiểu định hướng nghề nghiệp ngành Công nghệ thông tin.</p>
+                    </article>
+                    <article class="moc-hanh-trinh">
+                        <span class="thoi-gian">04/2026 – Hiện tại</span>
+                        <h3>Nhân viên bán thời gian — Cửa hàng Gốm sứ tại Đà Nẵng</h3>
+                        <p>Sắp xếp trưng bày sản phẩm, kiểm kê hàng theo bộ và hỗ trợ tư vấn khách hàng trong nước lẫn khách du lịch quốc tế, rèn luyện kỹ năng giao tiếp và quản lý thời gian.</p>
+                    </article>
+                    <article class="moc-hanh-trinh">
+                        <span class="thoi-gian">01/2026 – 06/2026</span>
+                        <h3>Học kỳ 2 — Nền tảng Lập trình, Cấu trúc dữ liệu &amp; Hệ thống máy tính</h3>
+                        <p>Thực hành cài đặt danh sách liên kết đơn/vòng bằng C/C++, thiết kế giao diện &amp; sơ đồ hệ thống Quản lý Thư viện, học Kiến trúc máy tính, Mạng máy tính và hoàn thành chương trình GDQP–AN.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.7. LIÊN HỆ -->
+        <section id="lien-he" class="khu-vuc">
+            <div class="container luoi-chia-muc">
+                <div>
+                    <p class="nhan-muc">05 — KẾT NỐI</p>
+                    <h2 class="tieu-de-muc">Cùng trao đổi &amp; <em>kết nối</em></h2>
+                    <p class="mo-ta-muc">Nếu bạn muốn trao đổi về bài tập học phần, dự án web hoặc cơ hội thực tập, hãy liên hệ trực tiếp qua thông tin bên dưới.</p>
+
+                    <div class="thong-tin-lien-he">
+                        <div class="dong-lien-he">
+                            <span>Email</span>
+                            <a href="mailto:tien140207@gmail.com">tien140207@gmail.com</a>
+                        </div>
+                        <div class="dong-lien-he">
+                            <span>GitHub</span>
+                            <a href="https://github.com/tien140207-ctrl" target="_blank">github.com/tien140207-ctrl</a>
+                        </div>
+                        <div class="dong-lien-he">
+                            <span>Địa chỉ</span>
+                            <strong>Đà Nẵng, Việt Nam</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="form-lien-he" class="the" novalidate>
+                    <h3 class="tieu-de-form">Biểu mẫu liên hệ mô phỏng</h3>
+                    <div class="nhom-nhap">
+                        <label for="ho-ten">Họ tên</label>
+                        <input type="text" id="ho-ten" placeholder="Nhập họ tên của bạn">
+                        <span class="loi-nhap" id="loi-ho-ten"></span>
+                    </div>
+                    <div class="nhom-nhap">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="vidu@gmail.com">
+                        <span class="loi-nhap" id="loi-email"></span>
+                    </div>
+                    <div class="nhom-nhap">
+                        <label for="chu-de">Chủ đề</label>
+                        <input type="text" id="chu-de" placeholder="Ít nhất 5 ký tự">
+                        <span class="loi-nhap" id="loi-chu-de"></span>
+                    </div>
+                    <div class="nhom-nhap">
+                        <label for="noi-dung">Nội dung</label>
+                        <textarea id="noi-dung" rows="4" placeholder="Ít nhất 20 ký tự"></textarea>
+                        <span class="loi-nhap" id="loi-noi-dung"></span>
+                    </div>
+                    <button type="submit" class="nut nut-chinh">Gửi thông tin</button>
+                    <p id="thong-bao-form" class="thong-bao-ok"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 2.8. FOOTER -->
+    <footer>
+        <div class="container chan-trang">
+            <div>
+                <p><strong>© 2026 Nguyễn Văn Tiến</strong></p>
+                <p>Nguồn tài nguyên: Google Fonts (Playfair Display, Inter), ảnh chân dung cá nhân và hình minh họa dự án.</p>
+            </div>
+            <div class="lien-ket-footer">
+                <a href="https://github.com/tien140207-ctrl" target="_blank">GitHub</a>
+                <a href="mailto:tien140207@gmail.com">Email</a>
+                <button type="button" id="nut-len-dau" class="nut-nho">↑ Về đầu trang</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- HỘP THOẠI CHI TIẾT DỰ ÁN -->
+    <div id="hop-thoai" class="modal-nen" hidden>
+        <div class="modal-hop">
+            <div class="modal-dau">
+                <h3 id="modal-tieu-de">Chi tiết dự án</h3>
+                <button type="button" id="nut-dong" class="nut-nho">✕</button>
+            </div>
+            <div class="modal-than">
+                <p><strong>Nguồn gốc &amp; hoàn thiện:</strong> <span id="m-nguon"></span></p>
+                <p><strong>Bài toán cần giải quyết:</strong> <span id="m-bai-toan"></span></p>
+                <p><strong>Các chức năng chính:</strong> <span id="m-chuc-nang"></span></p>
+                <p><strong>Đóng góp cá nhân:</strong> <span id="m-dong-gop"></span></p>
+                <p><strong>Khó khăn &amp; cách xử lý:</strong> <span id="m-kho-khan"></span></p>
+                <p><strong>Kết quả &amp; bài học rút ra:</strong> <span id="m-ket-qua"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DU_LIEU_DU_AN = {
+            "du-an-1": {
+                tieuDe: "Website Portfolio Cá Nhân",
+                nguon: "Đồ án cuối kỳ Học phần Thiết kế Web — Hoàn thiện 100%.",
+                baiToan: "Xây dựng trang web hồ sơ cá nhân chuẩn HTML5 ngữ nghĩa, hiển thị mượt mà trên điện thoại, tablet và máy tính mà không dùng thư viện ngoài.",
+                chucNang: "Chuyển giao diện Tối/Sáng lưu localStorage, menu mobile thu gọn, lọc dự án theo nhóm, hộp thoại chi tiết (đóng bằng nút và phím Escape), kiểm tra biểu mẫu 4 điều kiện và cuộn về đầu trang.",
+                dongGop: "Tự tổ chức cấu trúc mã nguồn, gộp nhóm CSS theo biến màu, viết toàn bộ 6 hàm JavaScript thuần và triển khai lên GitHub Pages.",
+                khoKhan: "Cân bằng bố cục 2 cột trên desktop và xếp gọn trên màn hình 390px không bị tràn ngang; đã xử lý bằng Mobile-first CSS Grid và scroll-margin-top.",
+                ketQua: "Hoàn thành đầy đủ 100% tiêu chí đề tài và làm chủ quy trình xây dựng web thuần từ đầu đến cuối."
+            },
+            "du-an-2": {
+                tieuDe: "Web Giáng Sinh 3D Tương Tác Cử Chỉ Tay",
+                nguon: "Dự án thực hành Web sáng tạo cá nhân — Hoàn thiện 100%.",
+                baiToan: "Tạo một trang web thiệp Giáng Sinh 3D sinh động, cho phép người xem tương tác trực tiếp bằng cử chỉ bàn tay qua webcam kết hợp âm nhạc.",
+                chucNang: "Cây thông Noel 3D tạo từ hơn 2.400 hạt ánh sáng, xoay vòng 5 ảnh Giáng Sinh, nhận diện cử chỉ Xòe tay / Chụm ngón / Nắm tay bằng MediaPipe Hands và có bộ nút bấm dự phòng khi không có camera.",
+                dongGop: "Dọn dẹp cấu trúc mã nguồn, thiết kế bộ 5 hình ảnh Giáng Sinh đồng bộ, tích hợp nhạc nền Snowman.mp3, sửa tỷ lệ khung preview camera và bổ sung cơ chế điều khiển dự phòng.",
+                khoKhan: "Trình duyệt chặn tự phát âm thanh và dễ lỗi khi máy không có webcam; đã xử lý bằng nút Bắt đầu kích hoạt audio và khối catch chuyển mượt sang điều khiển bằng chuột/nút.",
+                ketQua: "Triển khai chạy ổn định trên GitHub Pages, nâng cao kỹ năng kết hợp Canvas, WebGL và xử lý sự kiện JavaScript."
+            },
+            "du-an-3": {
+                tieuDe: "Quản Lý Sách Thư Viện (Java OOP)",
+                nguon: "Bài tập tuần 9 — Học phần Lập trình hướng đối tượng Java (Hoàn thiện 100%).",
+                baiToan: "Quản lý danh sách sách giáo khoa (tính tiền theo tình trạng mới/cũ) và sách tham khảo (tính thêm thuế) trong cùng một danh sách chung.",
+                chucNang: "Nhập/xuất danh sách dùng ArrayList<Sach>, tính tổng thành tiền từng loại sách và tính trung bình cộng đơn giá các sách tham khảo.",
+                dongGop: "Xây dựng giao diện IThanhtien, lớp trừu tượng Sach, hai lớp con SachGK, SachTK và lớp quản lý QuanLySach, đồng thời đẩy mã nguồn lên GitHub.",
+                khoKhan: "Xử lý tính đa hình khi duyệt chung danh sách hai loại sách; đã áp dụng toán tử instanceof kết hợp ghi đè phương thức tinhThanhTien().",
+                ketQua: "Chương trình biên dịch và chạy chính xác mọi trường hợp kiểm thử, nắm vững kế thừa, lớp trừu tượng và đa hình trong OOP."
+            }
+        };
+
+        // 1. Chuyển giao diện Tối (mặc định) / Sáng & lưu localStorage
+        function xuLySangToi() {
+            const nut = document.getElementById("nut-giao-dien");
+            const html = document.documentElement;
+
+            if (localStorage.getItem("theme") === "light") {
+                html.setAttribute("data-theme", "light");
+                nut.textContent = "☾ Tối";
+            }
+
+            nut.addEventListener("click", function () {
+                const dangSang = html.getAttribute("data-theme") === "light";
+                if (dangSang) {
+                    html.removeAttribute("data-theme");
+                    localStorage.setItem("theme", "dark");
+                    nut.textContent = "☀ Sáng";
+                } else {
+                    html.setAttribute("data-theme", "light");
+                    localStorage.setItem("theme", "light");
+                    nut.textContent = "☾ Tối";
+                }
+            });
+        }
+
+        // 2. Menu thu gọn trên điện thoại
+        function xuLyMenuMobile() {
+            const nut = document.getElementById("nut-menu");
+            const menu = document.getElementById("menu-chinh");
+
+            nut.addEventListener("click", function () {
+                const dangMo = menu.classList.toggle("dang-mo");
+                nut.textContent = dangMo ? "✕" : "☰";
+            });
+
+            menu.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    menu.classList.remove("dang-mo");
+                    nut.textContent = "☰";
+                });
+            });
+        }
+
+        // 3. Lọc dự án theo nhóm
+        function xuLyLocDuAn() {
+            const cacNut = document.querySelectorAll(".nut-loc");
+            const cacThe = document.querySelectorAll(".the-du-an");
+
+            cacNut.forEach(function (nut) {
+                nut.addEventListener("click", function () {
+                    const nhomChon = nut.getAttribute("data-loc");
+                    cacNut.forEach(function (n) { n.classList.remove("dang-chon"); });
+                    nut.classList.add("dang-chon");
+
+                    cacThe.forEach(function (the) {
+                        const khop = nhomChon === "tat-ca" || the.getAttribute("data-nhom") === nhomChon;
+                        the.classList.toggle("an", !khop);
+                    });
+                });
+            });
+        }
+
+        // 4. Mở & đóng chi tiết dự án (nút đóng, phím Escape và bấm ra ngoài)
+        function xuLyHopThoai() {
+            const modal = document.getElementById("hop-thoai");
+            const nutDong = document.getElementById("nut-dong");
+
+            document.querySelectorAll(".nut-chi-tiet").forEach(function (nut) {
+                nut.addEventListener("click", function () {
+                    const d = DU_LIEU_DU_AN[nut.getAttribute("data-id")];
+                    document.getElementById("modal-tieu-de").textContent = d.tieuDe;
+                    document.getElementById("m-nguon").textContent = d.nguon;
+                    document.getElementById("m-bai-toan").textContent = d.baiToan;
+                    document.getElementById("m-chuc-nang").textContent = d.chucNang;
+                    document.getElementById("m-dong-gop").textContent = d.dongGop;
+                    document.getElementById("m-kho-khan").textContent = d.khoKhan;
+                    document.getElementById("m-ket-qua").textContent = d.ketQua;
+                    modal.hidden = false;
+                });
+            });
+
+            nutDong.addEventListener("click", function () { modal.hidden = true; });
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) modal.hidden = true;
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") modal.hidden = true;
+            });
+        }
+
+        // 5. Kiểm tra biểu mẫu liên hệ
+        function xuLyBieuMau() {
+            const form = document.getElementById("form-lien-he");
+            const oTen = document.getElementById("ho-ten");
+            const oEmail = document.getElementById("email");
+            const oChuDe = document.getElementById("chu-de");
+            const oNoiDung = document.getElementById("noi-dung");
+            const thongBao = document.getElementById("thong-bao-form");
+            const mauEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            function baoLoi(o, idLoi, chuoi) {
+                document.getElementById(idLoi).textContent = chuoi;
+                o.classList.toggle("co-loi", chuoi !== "");
+            }
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                let hopLe = true;
+
+                if (oTen.value.trim() === "") {
+                    baoLoi(oTen, "loi-ho-ten", "Vui lòng nhập họ tên.");
+                    hopLe = false;
+                } else {
+                    baoLoi(oTen, "loi-ho-ten", "");
+                }
+
+                if (!mauEmail.test(oEmail.value.trim())) {
+                    baoLoi(oEmail, "loi-email", "Email chưa đúng định dạng cơ bản.");
+                    hopLe = false;
+                } else {
+                    baoLoi(oEmail, "loi-email", "");
+                }
+
+                if (oChuDe.value.trim().length < 5) {
+                    baoLoi(oChuDe, "loi-chu-de", "Chủ đề phải có ít nhất 5 ký tự.");
+                    hopLe = false;
+                } else {
+                    baoLoi(oChuDe, "loi-chu-de", "");
+                }
+
+                if (oNoiDung.value.trim().length < 20) {
+                    baoLoi(oNoiDung, "loi-noi-dung", "Nội dung phải có ít nhất 20 ký tự.");
+                    hopLe = false;
+                } else {
+                    baoLoi(oNoiDung, "loi-noi-dung", "");
+                }
+
+                if (hopLe) {
+                    thongBao.textContent = "Dữ liệu đã nhập hợp lệ. Đây là biểu mẫu mô phỏng, thông tin chưa được gửi.";
+                    thongBao.classList.add("hien");
+                } else {
+                    thongBao.classList.remove("hien");
+                }
+            });
+        }
+
+        // 6. Nút về đầu trang
+        function xuLyLenDau() {
+            document.getElementById("nut-len-dau").addEventListener("click", function () {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        }
+
+        xuLySangToi();
+        xuLyMenuMobile();
+        xuLyLocDuAn();
+        xuLyHopThoai();
+        xuLyBieuMau();
+        xuLyLenDau();
+    </script>
+</body>
+</html>
