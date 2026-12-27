@@ -40,7 +40,11 @@ section[id] { scroll-margin-top: 82px; }
 .nen-phu { background-color: #d8c3a8; }
 
 .o-nho { padding: 18px 20px; }
-.hang-hai-dau { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hang-hai-dau { 
+    display: flex; 
+    align-items: center; 
+    justify-content: 
+    space-between; gap: 12px; }
 .nhom-ngang { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .danh-sach-doc { display: flex; flex-direction: column; gap: 16px; }
 
@@ -75,7 +79,7 @@ section[id] { scroll-margin-top: 82px; }
 .nut-chinh:hover { background-color: #5f3319; border-color: #5f3319; color: #fbf6f0; }
 
 /* Class ẩn/hiện dùng cho JavaScript */
-.an { display: none; }
+.the-du-an.an { display: none; }
 
 /* =========================================================
    3. HEADER & KHU VỰC MỞ ĐẦU (HERO)
