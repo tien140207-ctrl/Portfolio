@@ -63,7 +63,7 @@ section[id] { scroll-margin-top: 82px; }
    2. NHÓM GỘP CHUNG (FONT, THẺ, FLEXBOX, GRID, NÚT BẤM)
    ========================================================= */
 .logo, .ten-chinh, .tieu-de-muc, .the-du-an h3, .modal-dau h3 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Cambria, "Times New Roman", serif;
     font-weight: 700;
     color: var(--chu);
 }
@@ -359,7 +359,7 @@ header {
     justify-content: space-between;
     gap: 20px;
 }
-.cot-thong-tin-lh h3 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; margin-bottom: 8px; }
+.cot-thong-tin-lh h3 { font-family: Cambria, "Times New Roman", serif; font-size: 24px; margin-bottom: 8px; }
 .cot-thong-tin-lh p { font-size: 14px; color: var(--chu-panel-phu); }
 .muc-lh { margin-top: 14px; }
 .muc-lh span {
