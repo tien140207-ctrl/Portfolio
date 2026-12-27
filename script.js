@@ -1,3 +1,4 @@
+// Portfolio cá nhân — Nguyễn Văn Tiến (JavaScript thuần)
 const DU_LIEU_DU_AN = {
     "du-an-1": {
         tieuDe: "Website Portfolio Cá Nhân",
